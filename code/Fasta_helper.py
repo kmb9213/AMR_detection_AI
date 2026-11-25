@@ -135,7 +135,8 @@ def get_training_matrix(paths, k):
 
     """
     i = 0 #The class of the data
-    train = [] #The training data
+    X = [] #The training data
+    Y = [] #The training labels
 
     #Iterate through each list of directory paths in paths
     for list in paths:
@@ -146,12 +147,12 @@ def get_training_matrix(paths, k):
             #Iterate through each file in the directory
             for file_string in path.iterdir():
                 current = fasta_to_kmer(file_string, k) #Conver the current sequence into k-mers
-                current.append(i) #Add the class number for the sequence to the end of the k-mer count
-                train.append(current) #Add the k-mer count and class number to the training data
+                Y.append(i) #Add the class number for the sequence to the training labels
+                X.append(current) #Add the k-mer count and class number to the training data
         
         i += 1 #Change class when moving to the next list in paths
 
-    return numpy.array(train)
+    return (numpy.array(X), numpy.array(Y))
 
 
 
@@ -160,7 +161,11 @@ def main():
     TEST FUNCTION. DELETE THIS LATER!
     """
     paths = get_paths()
-    matrix = get_training_matrix(paths, 6)
-    print("Complete:\n", matrix)
+    matrix = get_training_matrix(paths, 4)
+    X = matrix[0]
+    Y = matrix[1]
+    i = 200
+    print("Complete:\n", X[i])
+    print("Class:", Y[i])
 
 main()
