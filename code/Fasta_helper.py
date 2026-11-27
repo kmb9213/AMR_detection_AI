@@ -82,7 +82,7 @@ def get_paths():
     paths = []
 
     #Class 0: Non-resistance
-    paths.append([])
+    paths.append([pathlib.Path("data/non_AMR")])
     
     #Class 1: B-lactamases (CMY-2 and FOX)
     cmy_2 = pathlib.Path("data/CMY-2")
@@ -161,11 +161,12 @@ def main():
     TEST FUNCTION. DELETE THIS LATER!
     """
     paths = get_paths()
-    matrix = get_training_matrix(paths, 4)
+    matrix = get_training_matrix(paths, 3)
     X = matrix[0]
     Y = matrix[1]
     i = 200
     print("Complete:\n", X[i])
     print("Class:", Y[i])
+    print(len(X))
 
-main()
+#main()

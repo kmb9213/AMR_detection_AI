@@ -7,7 +7,7 @@ TRAINING = 0
 LABELS = 1
 N_ESTIMATORS = 10
 
-def rf_leave_one_out_cross_validation(matrix):
+def rf_leave_one_out_cross_validation(matrix, n_estimators):
     #Determine the values of X, Y, and m
     X = matrix[TRAINING]
     Y = matrix[LABELS]
@@ -31,7 +31,7 @@ def rf_leave_one_out_cross_validation(matrix):
             trainY.append(Y[j])
 
         #Train the model
-        clf = Random_Forest.random_forest(trainX, trainY)
+        clf = Random_Forest.random_forest(trainX, trainY, n_estimators)
 
         #Test the model
         predicted = clf.predict(testX)
@@ -52,16 +52,19 @@ def rf_leave_one_out_cross_validation(matrix):
     return (num_correct, m, accuracy)
 
 
-
 def main():
-    for k in range(3, 11):
-        paths = Fasta_helper.get_paths()
-        matrix = Fasta_helper.get_training_matrix(paths, 3)
-        result = rf_leave_one_out_cross_validation(matrix)
-        print("k =", k)
-        print("Number of correct classifications:", result[0])
-        print("Total number of classifications:", result[1])
-        print("Accuracy:", result[2])
-        print()
+    #k = 4, n = 14
+    #k = 3, n = 15
+    for n in range(13, 21):
+        for k in range(3, 5):
+            paths = Fasta_helper.get_paths()
+            matrix = Fasta_helper.get_training_matrix(paths, 3)
+            result = rf_leave_one_out_cross_validation(matrix, n)
+            print("k =", k)
+            print("n_estimators =", n)
+            print("Number of correct classifications:", result[0])
+            print("Total number of classifications:", result[1])
+            print("Accuracy:", result[2])
+            print()
 
 main()

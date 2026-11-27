@@ -8,15 +8,17 @@ Programing:
 	Random Forest:
 		- https://www.ibm.com/think/topics/random-forest  --> an overview of random forest
 		- https://www.cs.cmu.edu/~qyj/papersA08/11-rfbook.pdf  --> a paper describing how random forest is used in bioinformatics
+		- https://scikit-learn.org/stable/modules/ensemble.html#forest	--> the scikit-learn implementation of Random Forest
 
 	Neural Network:
 		- https://www.ibm.com/think/topics/neural-networks  --> an overview of neural networks
 	
-	Naïve Bayes Classifier:
-		- https://www.ibm.com/think/topics/naive-bayes --> an overview of Naive Bayes Classification
+	KNN classifier:
+		- https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html --> the scikit-learn implementation of KNN
 
 Biology:
 	- https://pmc.ncbi.nlm.nih.gov/articles/PMC4378521/  --> An article explaining the origins of the antibiotic resistance crisis
 	- https://www.ncbi.nlm.nih.gov/books/NBK216503/  --> A paper explaining what exactly an antibiotic resistance gene is
 	- https://journals.asm.org/doi/10.1128/mbio.01991-22  --> A paper explaining how resistance genes spread between bacteria species
+	- https://pmc.ncbi.nlm.nih.gov/articles/PMC8140598/#abstract1 --> a paper that discuses selecting a value of k for k-mer length
 	
