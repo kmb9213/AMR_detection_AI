@@ -8,7 +8,7 @@ C = 1
 A = 2
 T = 3
 
-def fasta_to_kmer(file_string, k):
+def fasta_to_kmer(file_string, k, X):
     """
     This function converts the DNA sequence in a FASTA file into an list with
     the number of instances of each possible k-mer found in the sequence. The
@@ -24,10 +24,11 @@ def fasta_to_kmer(file_string, k):
     """
     seq = [] #The integer value of the DNA sequence
     k_mer_count = [0] * int(math.pow(4, k))
+    
 
     #Open the FASTA file
     with open(file_string) as file:
-        
+        count = 0
         title = next(file) #Skip the first line  
 
         #Itterate through each line in the file to turn the sequence into a list 
@@ -45,27 +46,35 @@ def fasta_to_kmer(file_string, k):
                     c = A
                 elif(char == "T"):
                     c = T
+                elif(char == ">"):
+                    kmer_counter(seq, k_mer_count, k)
+                    count += 1
+                    X.append(k_mer_count)
+                    k_mer_count = [0] * int(math.pow(4, k))
+                    break
 
                 #Skip if the character is not a DNA base
                 else:
-                    continue
+                    break
                 
-                seq.append(c) #Add the numerical value to sequence
+                if(c != 5):
+                    seq.append(c) #Add the numerical value to sequence
+    
+    return count
 
-        #Count the number of times each k-mer appears in the sequence
-        while(len(seq) >= k):
-            index = 0 #The index of the current k-mer in k_mer_count
-            n = k - 1 #The index of a nucleotide in seq
+def kmer_counter(seq, k_mer_count, k):
+    #Count the number of times each k-mer appears in the sequence
+    while(len(seq) >= k):
+        index = 0 #The index of the current k-mer in k_mer_count
+        n = k - 1 #The index of a nucleotide in seq
 
-            #Determine the index the count for the current k-mer is stored in
-            for i in range(0, k):
+        #Determine the index the count for the current k-mer is stored in
+        for i in range(0, k):
                 index += seq[n] * int(math.pow(4, i))
                 n -= 1
 
-            k_mer_count[index] += 1 #Increase the count by 1 for the current k-mer
-            seq.pop(0) #Remove the first base from the seq to move to the next k-mer
-
-    return k_mer_count 
+        k_mer_count[index] += 1 #Increase the count by 1 for the current k-mer
+        seq.pop(0) #Remove the first base from the seq to move to the next k-mer 
             
 
 def get_paths():
@@ -82,39 +91,40 @@ def get_paths():
     paths = []
 
     #Class 0: Non-resistance
-    paths.append([pathlib.Path("data/non_AMR")])
+    non_amr = "data/non_amr.fasta"
+    paths.append([non_amr])
     
     #Class 1: B-lactamases (CMY-2 and FOX)
-    cmy_2 = pathlib.Path("data/CMY-2")
-    fox = pathlib.Path("data/FOX")
+    cmy_2 = "data/CMY.fasta"
+    fox = "data/FOX.fasta"
     paths.append([cmy_2, fox])
 
     #Class 2: Carbapenemases (blaKPC, IMP, VIM, NDM, and OXA)
-    bla_kpc = pathlib.Path("data/blaKPC")
-    imp = pathlib.Path("data/IMP")
-    vim = pathlib.Path("data/VIM")
-    ndm = pathlib.Path("data/NDM")
-    oxa = pathlib.Path("data/OXA")
+    bla_kpc = "data/KPC.fasta"
+    imp = "data/IMP.fasta"
+    vim = "data/VIM.fasta"
+    ndm = "data/NDM.fasta"
+    oxa = "data/OXA.fasta"
     paths.append([bla_kpc, imp, vim, ndm, oxa])
 
     #Class 3: ESBLs (CTX-M)
-    ctx_m = pathlib.Path("data/blaCTX-M")
+    ctx_m = "data/CTX.fasta"
     paths.append([ctx_m])
 
     #Class 4: Methicillin resistance (mecA)
-    mec_a = pathlib.Path("data/mecA")
+    mec_a = "data/mecA.fasta"
     paths.append([mec_a])
 
     #Class 5: Glycopeptide resistance (vanA)
-    van_a = pathlib.Path("data/vanA")
+    van_a = "data/van.fasta"
     paths.append([van_a])
 
     #Class 6: Macrolide resistance (ermB)
-    erm_b = pathlib.Path("data/ermB")
+    erm_b = "data/erm.fasta"
     paths.append([erm_b])
 
     #Class 7: Fluoroquinolone (qnr)
-    qnr = pathlib.Path("data/qnr")
+    qnr = "data/qnr.fasta"
     paths.append([qnr])
 
     return paths
@@ -142,13 +152,10 @@ def get_training_matrix(paths, k):
     for list in paths:
 
         #Iterate through each path in the list of paths
-        for path in list:
-
-            #Iterate through each file in the directory
-            for file_string in path.iterdir():
-                current = fasta_to_kmer(file_string, k) #Conver the current sequence into k-mers
+        for file_string in list:
+            count = fasta_to_kmer(file_string, k, X) #Conver the current sequence into k-mers
+            for j in range(count):
                 Y.append(i) #Add the class number for the sequence to the training labels
-                X.append(current) #Add the k-mer count and class number to the training data
         
         i += 1 #Change class when moving to the next list in paths
 
@@ -164,9 +171,7 @@ def main():
     matrix = get_training_matrix(paths, 3)
     X = matrix[0]
     Y = matrix[1]
-    i = 200
-    print("Complete:\n", X[i])
-    print("Class:", Y[i])
-    print(len(X))
+    #print("Complete:\n", X)
+    print(len(X), len(Y))
 
 #main()

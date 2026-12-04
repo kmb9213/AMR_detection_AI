@@ -12,6 +12,7 @@ Programing:
 
 	Neural Network:
 		- https://www.ibm.com/think/topics/neural-networks  --> an overview of neural networks
+		- https://scikit-learn.org/stable/modules/neural_networks_supervised.html --> the sklearn implementation
 	
 	KNN classifier:
 		- https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html --> the scikit-learn implementation of KNN

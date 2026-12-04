@@ -1,1 +1,1 @@
-https://www.ncbi.nlm.nih.gov/pathogens/isolates/#asm_acc:[*%20TO%20*]
+https://www.ncbi.nlm.nih.gov/pathogens/refgene/
