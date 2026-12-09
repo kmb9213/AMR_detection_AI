@@ -137,7 +137,7 @@ def get_paths():
     qnr = "data/qnr.fasta"
     paths.append([qnr])
 
-    return paths
+    return paths 
 
 
 def get_training_matrix(paths, k):
