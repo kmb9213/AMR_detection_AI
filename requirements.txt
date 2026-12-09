@@ -1,5 +1,5 @@
 libraries required:
-- sklearn.neghbors
+- sklearn.neighbors
 - sklearn.ensemble
 - sklearn.neural_network
 - numpy

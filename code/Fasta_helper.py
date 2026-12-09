@@ -60,6 +60,10 @@ def fasta_to_kmer(file_string, k, X):
                 if(c != 5):
                     seq.append(c) #Add the numerical value to sequence
     
+    #Add the last sequence
+    kmer_counter(seq, k_mer_count, k)
+    count += 1
+    X.append(k_mer_count)
     return count
 
 def kmer_counter(seq, k_mer_count, k):
@@ -170,3 +174,28 @@ def get_training_matrix(paths, k):
         i += 1 #Change class when moving to the next list in paths
 
     return (numpy.array(X), numpy.array(Y))
+
+def preprocess(filename, k):
+    """
+    This function can be used to preprocess a fasta file to use in
+    any of the AMR classification models.
+
+    Arguments:
+    filename (str): the relative path to the fasta file
+    k (int): the k-mer length
+
+    Returns:
+    (numpy.array): the preprocessed gene to input into the model
+    """
+    
+    #Open the FASTA file
+    try:
+        #Process and return the data 
+        k_mer_count = []
+        fasta_to_kmer(filename, k, k_mer_count)
+        return numpy.array(k_mer_count)
+    
+    #Print an error message if the file cannot be opened
+    except(FileNotFoundError):
+        print("Sorry, file not found.")
+        return None
