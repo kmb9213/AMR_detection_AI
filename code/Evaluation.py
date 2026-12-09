@@ -144,8 +144,12 @@ def cross_validation(matrix, n, model, fold):
     p = []
     r = []
     for i in range(NUM_CLASSES):
-        p.append(tp[i] / (tp[i] + fp[i]))
-        r.append(tp[i] / (tp[i] + fn[i]))
+        if(tp[i] + fp[i] == 0):
+            p.append(0)
+            r.append(0)
+        else:
+            p.append(tp[i] / (tp[i] + fp[i]))
+            r.append(tp[i] / (tp[i] + fn[i]))
 
     #Calculate average time
     efficiency = 0
@@ -156,20 +160,19 @@ def cross_validation(matrix, n, model, fold):
     #return validation information
     return (num_correct, accuracy, p, r, efficiency)
 
-# n = 1, k = 5 for knn with 94.1% accuracy
 def main():
     
-    for k in range(3, 4):
+    for k in range(3, 8):
         print("k =", k)
 
-        for n in range(100, 1001, 100):
+        for n in range(1, 15):
             paths = Fasta_helper.get_paths()
 
             mat_start = time.perf_counter()
             matrix = Fasta_helper.get_training_matrix(paths, k)
             mat_stop = time.perf_counter()
 
-            result = cross_validation(matrix, n, Random_Forest.random_forest, 10)
+            result = cross_validation(matrix, n, KNN.knn, 10)
 
             print("  n =", n)
 
