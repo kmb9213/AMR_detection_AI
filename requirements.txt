@@ -1,0 +1,6 @@
+libraries required:
+- sklearn.neghbors
+- sklearn.ensemble
+- sklearn.neural_network
+- numpy
+- time

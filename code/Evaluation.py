@@ -159,17 +159,17 @@ def cross_validation(matrix, n, model, fold):
 # n = 1, k = 5 for knn with 94.1% accuracy
 def main():
     
-    for k in range(8, 11):
+    for k in range(3, 4):
         print("k =", k)
 
-        for n in range(32, 65, 32):
+        for n in range(100, 1001, 100):
             paths = Fasta_helper.get_paths()
 
             mat_start = time.perf_counter()
             matrix = Fasta_helper.get_training_matrix(paths, k)
             mat_stop = time.perf_counter()
 
-            result = cross_validation(matrix, (n,), Neural_Network.neural_network, 10)
+            result = cross_validation(matrix, n, Random_Forest.random_forest, 10)
 
             print("  n =", n)
 

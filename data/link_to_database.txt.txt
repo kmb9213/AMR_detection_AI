@@ -1,1 +1,8 @@
-https://www.ncbi.nlm.nih.gov/pathogens/refgene/
+Larger Databases These Samples Were Downloaded From:
+- https://www.ncbi.nlm.nih.gov/pathogens/refgene/ 
+    - This is the NCBI Pathogen Isolates Reference Gene database, which stores known antibiotic resistance genes.
+      All antibiotic resistance genes used to train the models were from this database.
+- https://www.ncbi.nlm.nih.gov/gene/
+    - This is the NCBI gene database, which groups together sequence files for known genes. All non antibiotic 
+       resistancegenes used to train the model were from this database.
+

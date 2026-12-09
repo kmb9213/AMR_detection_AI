@@ -1,3 +1,304 @@
+k = 3
+  n = 100
+    Time to build training matrix: 2.287242399994284 seconds
+    Average time to train model: 0.6321811000118032
+    Number of correct classifications: 3203
+    Accuracy: 0.9783139890042761
+    Class: 0
+      precision = 0.9319470699432892
+      recall = 0.946257197696737
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9854580707707222
+      recall = 0.9951052373959863
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6857142857142857
+    Class: 6
+      precision = 0.9438202247191011
+      recall = 0.84
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 200
+    Time to build training matrix: 2.891938199987635 seconds
+    Average time to train model: 1.9480531399836765
+    Number of correct classifications: 3204
+    Accuracy: 0.9786194257788637
+    Class: 0
+      precision = 0.9369024856596558
+      recall = 0.9404990403071017
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9840502658289029
+      recall = 0.9965736661771905
+    Class: 3
+      precision = 1.0
+      recall = 1.0
+    Class: 4
+      precision = 1.0
+      recall = 0.8666666666666667
+    Class: 5
+      precision = 1.0
+      recall = 0.6857142857142857
+    Class: 6
+      precision = 0.9550561797752809
+      recall = 0.85
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 300
+    Time to build training matrix: 5.144294699886814 seconds
+    Average time to train model: 2.8423972200136634
+    Number of correct classifications: 3209
+    Accuracy: 0.9801466096518021
+    Class: 0
+      precision = 0.9391634980988594
+      recall = 0.9481765834932822
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9864341085271318
+      recall = 0.9965736661771905
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 0.9333333333333333
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6857142857142857
+    Class: 6
+      precision = 0.9555555555555556
+      recall = 0.86
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 400
+    Time to build training matrix: 4.00307340011932 seconds
+    Average time to train model: 14.154008770012297
+    Number of correct classifications: 3202
+    Accuracy: 0.9780085522296884
+    Class: 0
+      precision = 0.930188679245283
+      recall = 0.946257197696737
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9854721549636803
+      recall = 0.996084189916789
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6285714285714286
+    Class: 6
+      precision = 0.9431818181818182
+      recall = 0.83
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 500
+    Time to build training matrix: 8.812823600135744 seconds
+    Average time to train model: 11.789915019995533
+    Number of correct classifications: 3204
+    Accuracy: 0.9786194257788637
+    Class: 0
+      precision = 0.9319470699432892
+      recall = 0.946257197696737
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9854721549636803
+      recall = 0.996084189916789
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6285714285714286
+    Class: 6
+      precision = 0.9550561797752809
+      recall = 0.85
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 600
+    Time to build training matrix: 8.842725499998778 seconds
+    Average time to train model: 26.522487749997527
+    Number of correct classifications: 3207
+    Accuracy: 0.9795357361026268
+    Class: 0
+      precision = 0.9339622641509434
+      recall = 0.9500959692898272
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9859496124031008
+      recall = 0.996084189916789
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6571428571428571
+    Class: 6
+      precision = 0.9659090909090909
+      recall = 0.85
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 700
+    Time to build training matrix: 18.83317489991896 seconds
+    Average time to train model: 27.453944090008736
+    Number of correct classifications: 3206
+    Accuracy: 0.9792302993280391
+    Class: 0
+      precision = 0.9371428571428572
+      recall = 0.944337811900192
+    Class: 1
+      precision = 1.0
+      recall = 0.9964028776978417
+    Class: 2
+      precision = 0.9854791868344628
+      recall = 0.9965736661771905
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6571428571428571
+    Class: 6
+      precision = 0.9444444444444444
+      recall = 0.85
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 800
+    Time to build training matrix: 13.96118630003184 seconds
+    Average time to train model: 35.10526177999564
+    Number of correct classifications: 3204
+    Accuracy: 0.9786194257788637
+    Class: 0
+      precision = 0.935361216730038
+      recall = 0.944337811900192
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9850024189646831
+      recall = 0.9965736661771905
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6571428571428571
+    Class: 6
+      precision = 0.9438202247191011
+      recall = 0.84
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 900
+    Time to build training matrix: 14.57288290001452 seconds
+    Average time to train model: 39.48148751994595
+    Number of correct classifications: 3206
+    Accuracy: 0.9792302993280391
+    Class: 0
+      precision = 0.9372623574144486
+      recall = 0.946257197696737
+    Class: 1
+      precision = 1.0
+      recall = 0.9964028776978417
+    Class: 2
+      precision = 0.9854721549636803
+      recall = 0.996084189916789
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6571428571428571
+    Class: 6
+      precision = 0.9444444444444444
+      recall = 0.85
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
+  n = 1000
+    Time to build training matrix: 11.265868100104854 seconds
+    Average time to train model: 36.95324318995699
+    Number of correct classifications: 3203
+    Accuracy: 0.9783139890042761
+    Class: 0
+      precision = 0.9334600760456274
+      recall = 0.9424184261036468
+    Class: 1
+      precision = 1.0
+      recall = 0.9928057553956835
+    Class: 2
+      precision = 0.9849951597289448
+      recall = 0.996084189916789
+    Class: 3
+      precision = 1.0
+      recall = 0.9962546816479401
+    Class: 4
+      precision = 1.0
+      recall = 0.9333333333333333
+    Class: 5
+      precision = 1.0
+      recall = 0.6571428571428571
+    Class: 6
+      precision = 0.9444444444444444
+      recall = 0.85
+    Class: 7
+      precision = 1.0
+      recall = 0.8666666666666667
+
 k = 4
   n = 100
     Time to build training matrix: 4.350415299995802 seconds

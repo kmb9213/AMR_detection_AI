@@ -1,6 +1,5 @@
 import numpy
 import math
-import pathlib
 
 #Global Variables for deoxyribonucleotide base numerical values
 G = 0
@@ -23,7 +22,8 @@ def fasta_to_kmer(file_string, k, X):
     (list) A count of the number of intances of each k-mer in the sequence
     """
     seq = [] #The integer value of the DNA sequence
-    k_mer_count = [0] * int(math.pow(4, k))
+    k_mer_count = [0] * int(math.pow(4, k)) #A list that stores the number
+        #of times each possible k-mer appears in seq.
     
 
     #Open the FASTA file
@@ -63,6 +63,16 @@ def fasta_to_kmer(file_string, k, X):
     return count
 
 def kmer_counter(seq, k_mer_count, k):
+    """
+    This function counts the number of times each possible k-mer of length k can
+    be found in a given DNA sequence. The counts of each k-mer are stored in the
+    order GG...G, GG...C, GG...A, GG...T, ..., TT...T.
+
+    Arguments:
+    seq (int): A DNA sequence, where each base has been replaced by a number
+    k_mer_count (list): A list of the number of times each k-mer appears in seq.
+    k (int): The length of the k-mers.
+    """
     #Count the number of times each k-mer appears in the sequence
     while(len(seq) >= k):
         index = 0 #The index of the current k-mer in k_mer_count
@@ -160,18 +170,3 @@ def get_training_matrix(paths, k):
         i += 1 #Change class when moving to the next list in paths
 
     return (numpy.array(X), numpy.array(Y))
-
-
-
-def main():
-    """
-    TEST FUNCTION. DELETE THIS LATER!
-    """
-    paths = get_paths()
-    matrix = get_training_matrix(paths, 3)
-    X = matrix[0]
-    Y = matrix[1]
-    #print("Complete:\n", X)
-    print(len(X), len(Y))
-
-#main()
